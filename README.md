@@ -10,6 +10,26 @@ A computer vision classification system that predicts the breed of a dog from an
 This project was developed as part of an AI/ML take-home assignment. The objective is to build, evaluate, compare, and explain a computer vision classification system for exactly five dog breeds.
 
 
+## Model comparison
+
+| Model | Best validation accuracy | Held-out test accuracy |
+| --- | ---: | ---: |
+| Custom CNN | 46.36% | — |
+| ResNet18 with frozen backbone | 94.55% | — |
+| Fine-tuned ResNet18 | 94.55% | 92.17% |
+
+The fine-tuned model achieved **0.9218 macro-F1** on 115 test images, with 9 incorrect predictions. Only the final model was evaluated on the test split in this comparison. See the [notebook](dog_breed_classification.ipynb) and [confusion matrix](outputs/confusion_matrix.png).
+
+### Grad-CAM and error analysis
+
+![Original test image alongside its Grad-CAM overlay](assets/grad-cam.jpg)
+
+The overlay highlights image regions that influenced the model's prediction for this example.
+
+![A misclassified test image with the actual and predicted breed from the notebook](assets/misclassification.jpg)
+
+The [error analysis table](outputs/error_analysis.csv) lists all nine misclassified test images.
+
 ## 1. Problem Statement
 
 Given an image that already contains a dog, predict its correct breed.
@@ -315,31 +335,3 @@ The source code and experimental work are provided for educational and technical
 
 Computer Engineering  
 AI / Machine Learning / Data Science
-
-
-1. Split
-
-Check whether you actually used:
-
-70% train
-15% validation
-15% test
-
-
-
-2. Augmentation
-
-Make sure these are exactly what you implemented:
-
-Random Resized Crop
-Horizontal Flip
-Rotation
-Color Jitter
-
-3. Fine-tuning
-
-Make sure you actually unfroze:
-
-ResNet18 layer4
-+
-FC
