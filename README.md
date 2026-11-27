@@ -1,4 +1,9 @@
-# 🐕 Dog Breed Classification using Deep Learning
+# Dog Breed Classification | Computer Vision
+
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-Transfer%20Learning-2563eb)
+
+**Portfolio highlights:** Five-class image classification, custom CNN baseline, ResNet18 transfer learning, held-out evaluation and Grad-CAM interpretability. See the detailed project notes below.
+
 
 A computer vision classification system that predicts the breed of a dog from an input image.
 
@@ -215,7 +220,7 @@ pip install -r requirements.txt
 
 Open:
 
-notebooks/dog_breed_classification.ipynb
+dog_breed_classification.ipynb
 
 Select the:
 
